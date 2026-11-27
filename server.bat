@@ -1,5 +1,5 @@
 @echo off
 
-javac Server.java
+javac -cp ./bin/ -d ./bin/ src/sifr/*.java
 
-java Server
+java -cp ./bin/ sifr.Server
