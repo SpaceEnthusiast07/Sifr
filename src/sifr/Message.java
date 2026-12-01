@@ -55,4 +55,8 @@ public class Message implements Serializable {
             return String.format("This is a control message with type: %s\n", this.type);
         }
     }
+
+    public static long getSerialVersionUID() {
+        return serialVersionUID;
+    }
 }

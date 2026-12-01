@@ -2,29 +2,30 @@ package sifr;
 
 import java.io.*;
 import java.net.*;
-//import java.nio.charset.StandardCharsets;
 import java.util.Scanner;
 
 public class Client {
 	public static void main(String[] args) {
-        // Flag used if user wants to reconnect to server in event of disconnection or failer to connect
-        boolean reconnectToServer = true;
+        Client client = new Client();
 
-        // Clear terminal and ouptut app title
-        System.out.print("\033[H\033[2J");
-        System.out.flush();
-        System.out.println("=== Basic Java Networking Application ===\n\nInfo: Input '\\q' as the message to terminate the connection.");
-
-        // Create scanner for user input
-        Scanner userIn = new Scanner(System.in);
-        
         // Allow for terminal input of server's IP address
         String serverIPAddress = "localhost";
         int serverPort = 5000;
-        // Check if user provided remote server IP address at application startup
         if (args.length > 1 && args[0].equals("-sip")) {
             serverIPAddress = args[1];
         }
+
+        client.run(serverIPAddress, serverPort);
+	}
+
+    public void run(String serverIPAddress, int serverPort) {
+        // Flag used if user wants to reconnect to server in event of disconnection or failer to connect
+        boolean reconnectToServer = true;
+
+        printAppTitle();
+
+        // Create scanner for user input
+        Scanner userIn = new Scanner(System.in);
         
         // While loop allows user to disconnect and reconnect as many times as they want
         while (reconnectToServer) {
@@ -93,7 +94,17 @@ public class Client {
         }
 
         userIn.close();
-	}
+    }
+
+    /**
+     * Clears the terminal screen, then outputs the app title.
+     */
+    private void printAppTitle() {
+        // Clear the screen and output the app title
+        System.out.print("\033[H\033[2J");
+        System.out.flush();
+        System.out.println("=== Basic Java Networking Application - CLIENT ===\n\nInfo: Input '\\q' as the message to terminate the connection.");
+    }
 
     /**
      * Asks the user whether they want to reconnect to the server either after a failed connection attempt or after terminating a connection.
