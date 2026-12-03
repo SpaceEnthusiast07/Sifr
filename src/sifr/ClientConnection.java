@@ -56,7 +56,8 @@ public class ClientConnection implements Runnable {
             }
 
             // Log connection termination and close the socket
-            System.out.printf("LOG: Connection terminated with client at remote address '%s'.\n\n", clientSocket.getRemoteSocketAddress());
+            System.out.println("\n\n - CLIENT CONNECTION TERMINATED -");
+            System.out.printf("Socket address: '%s'.\n\n", clientSocket.getRemoteSocketAddress());
             clientSocket.close();
             mainServer.markTerminatedConnection(this, Thread.currentThread());
         } catch (InvalidClassException e) {

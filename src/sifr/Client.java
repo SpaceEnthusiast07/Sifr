@@ -11,7 +11,7 @@ public class Client {
         // Allow for terminal input of server's IP address
         String serverIPAddress = "localhost";
         int serverPort = 5000;
-        if (args.length > 1 && args[0].equals("-sip")) {
+        if (args.length > 2 && args[0].equals("-sip")) {
             serverIPAddress = args[1];
         }
 
@@ -22,15 +22,32 @@ public class Client {
         // Flag used if user wants to reconnect to server in event of disconnection or failer to connect
         boolean reconnectToServer = true;
 
-        printAppTitle();
-
         // Create scanner for user input
         Scanner userIn = new Scanner(System.in);
         
         // While loop allows user to disconnect and reconnect as many times as they want
         while (reconnectToServer) {
+            printAppTitle();
+
+            try {
+                // Explicitly ask the user for the IP address and port
+                System.out.println("\n\nCONNECTION SETUP:");
+                System.out.print("Server IP Address: ");
+                String tempIP = userIn.nextLine();
+                if (!(tempIP.isEmpty() || tempIP.isBlank())) {
+                    serverIPAddress = tempIP;
+                }
+                System.out.print("Server Port: ");
+                String tempPort = userIn.nextLine();
+                if (!(tempPort.isEmpty() || tempPort.isBlank())) {
+                    serverPort = Integer.parseInt(tempPort);
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("ERROR: The port number must be an integer.");
+            }
+
             // Log a new connection
-            System.out.println("\n\n\n\n- NEW CONNECTION -\n\nLOG: Attempting connection with server...");
+            System.out.println("\n\n- NEW CONNECTION -\n\nLOG: Attempting connection with server...");
 
             // Create a new TCP connection with default remote socket address "localhost:5000"
             try (Socket server = new Socket(serverIPAddress, serverPort)) {
