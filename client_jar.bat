@@ -1,1 +1,0 @@
-java -jar ./production/Sifr.jar

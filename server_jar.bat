@@ -1,1 +1,0 @@
-java -cp ./production/Sifr.jar sifr.Server

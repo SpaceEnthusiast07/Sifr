@@ -1,1 +1,0 @@
-jar -cvfe ./production/Sifr.jar sifr.Client -C ./bin/ .
